@@ -1,0 +1,1165 @@
+/* ===================================
+   CSS DOCUMENTATION - BLOGIFY
+   ===================================
+   
+   This stylesheet contains all the styling for the Blogify blog website.
+   
+   TABLE OF CONTENTS:
+   1. CSS Reset & Base Styles
+   2. Header & Navigation
+   3. Main Content & Sections
+   4. Search Bar
+   5. Blog Grid & Cards
+   6. Single Post View
+   7. Comments Section
+   8. Content Boxes (About, Categories, Contact)
+   9. Footer
+   10. Responsive Design (Media Queries)
+   11. Utility Classes
+   
+   DESIGN SYSTEM:
+   - Mobile-first responsive approach
+   - CSS Grid for blog post layout
+   - Flexbox for component alignment
+   - CSS Custom Properties (variables) for consistency
+   - Smooth transitions and animations
+*/
+
+/* ===================================
+   CSS RESET & BASE STYLES
+   =================================== */
+
+/* 
+   Universal Box Sizing:
+   Ensures padding and border are included in element's total width/height.
+   Makes layouts more predictable and easier to manage.
+*/
+/* Universal reset for consistent styling across browsers */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 
+   CSS Custom Properties (Variables):
+   Centralized design tokens for colors, shadows, spacing, etc.
+   
+   Benefits:
+   - Easy theme customization
+   - Consistent design system
+   - Single source of truth for values
+   - Can be updated dynamically with JavaScript
+   
+   Color Palette:
+   - Primary: Indigo blue for main actions and branding
+   - Secondary: Pink for accents and highlights
+   - Text: Dark gray for readability
+   - Backgrounds: Light grays for subtle contrast
+*/
+/* Root CSS Variables: Define color scheme and common values */
+:root {
+    --primary-color: #6366f1;
+    --primary-dark: #4f46e5;
+    --secondary-color: #ec4899;
+    --text-color: #1f2937;
+    --text-light: #6b7280;
+    --bg-color: #ffffff;
+    --bg-light: #f9fafb;
+    --bg-gray: #f3f4f6;
+    --border-color: #e5e7eb;
+    --success-color: #10b981;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+    --border-radius: 12px;
+    --max-width: 1200px;
+}
+
+/* 
+   Body Styles:
+   Base typography and background for the entire site.
+   
+   Font Stack:
+   - Segoe UI: Modern, clean font (Windows)
+   - Fallbacks: Tahoma, Geneva, Verdana (cross-platform compatibility)
+   - Sans-serif: Generic fallback
+   
+   Line Height 1.6: Optimal for readability in body text
+*/
+/* Base body styling: Typography and background */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--bg-light);
+    overflow-x: hidden;
+}
+
+/* 
+   Container:
+   Centers content and limits maximum width for optimal readability.
+   Prevents text lines from becoming too long on wide screens.
+   
+   Padding: Creates breathing room on smaller screens
+*/
+/* Container: Centered content with max-width */
+.container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ===================================
+   HEADER & NAVIGATION
+   ===================================
+   
+   Sticky Header:
+   - Remains visible when scrolling
+   - Box shadow creates depth
+   - White background for clarity
+   - z-index ensures it stays on top
+*/
+
+/* Header: Fixed top navigation bar */
+.header {
+    background-color: var(--bg-color);
+    box-shadow: var(--shadow-md);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transition: var(--transition);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+}
+
+/* 
+   Logo Styling:
+   Gradient text effect using background-clip technique.
+   
+   Process:
+   1. Create gradient background
+   2. Clip background to text shape
+   3. Make text fill transparent to show gradient
+   
+   Flexbox: Aligns icon and text horizontally
+*/
+/* Logo styling */
+.logo h1 {
+    font-size: 1.8rem;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.logo h1 i {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Navigation menu: Horizontal list */
+.nav-menu {
+    display: flex;
+}
+
+.nav-list {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+    align-items: center;
+}
+
+/* 
+   Navigation Links:
+   Clean, modern button-style links with hover effects.
+   
+   Flexbox: Aligns icon and text within each link
+   Transition: Smooth color and background changes
+   Active state: Indicates current page/section
+*/
+/* Navigation links: Clean, modern styling */
+.nav-link {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    transition: var(--transition);
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--primary-color);
+    background-color: var(--bg-gray);
+}
+
+/* 
+   Mobile Menu Toggle:
+   Hamburger menu button for small screens.
+   
+   Hidden by default (display: none)
+   Shown only on tablet/mobile via media queries
+   Three spans create the hamburger icon bars
+*/
+/* Mobile menu toggle button: Hamburger icon */
+.mobile-menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+}
+
+.mobile-menu-toggle span {
+    width: 25px;
+    height: 3px;
+    background-color: var(--text-color);
+    border-radius: 2px;
+    transition: var(--transition);
+}
+
+/* ===================================
+   MAIN CONTENT & SECTIONS
+   ===================================
+   
+   Section System:
+   - All sections hidden by default
+   - .active class shows the current section
+   - JavaScript toggles .active based on navigation
+   - Creates SPA-like experience without page reloads
+*/
+
+/* Main content area: Padding and minimum height */
+.main-content {
+    min-height: calc(100vh - 200px);
+    padding: 3rem 0;
+}
+
+/* 
+   Section Visibility:
+   display: none hides sections by default
+   .active shows the current section
+   
+   FadeIn Animation:
+   - Smooth entrance effect
+   - Fades in from below
+   - 0.5s duration for smooth feel
+*/
+/* Section: Hide inactive sections, show active */
+.section {
+    display: none;
+    animation: fadeIn 0.5s ease-in;
+}
+
+.section.active {
+    display: block;
+}
+
+/* Fade-in animation for smooth transitions */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===================================
+   SEARCH BAR
+   ===================================
+   
+   Real-time Search:
+   - Filters posts as user types
+   - JavaScript handles the filtering logic
+   - Clean, modern design with shadow
+   - Responsive width (max 600px)
+*/
+
+/* Search container: Stylish search bar with button */
+.search-container {
+    display: flex;
+    max-width: 600px;
+    margin: 0 auto 3rem;
+    background-color: var(--bg-color);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+}
+
+.search-input {
+    flex: 1;
+    padding: 1rem 1.5rem;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    color: var(--text-color);
+}
+
+.search-btn {
+    padding: 1rem 1.5rem;
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: var(--transition);
+}
+
+.search-btn:hover {
+    opacity: 0.9;
+}
+
+/* ===================================
+   BLOG GRID & CARDS
+   ===================================
+   
+   Responsive Grid Layout:
+   - CSS Grid for flexible, responsive layout
+   - auto-fill: Creates as many columns as fit
+   - minmax(320px, 1fr): Minimum 320px, expands to fill space
+   - Automatically adjusts for different screen sizes
+   
+   This creates:
+   - 3 columns on desktop
+   - 2 columns on tablet  
+   - 1 column on mobile
+*/
+
+/* Blog grid: Responsive grid layout for blog posts */
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+/* 
+   Blog Card Design:
+   Modern card with hover effects.
+   
+   Features:
+   - White background for contrast
+   - Rounded corners (border-radius)
+   - Box shadow for depth
+   - Hover: Lifts up and increases shadow
+   - Cursor pointer indicates clickability
+   - Flexbox column layout for proper spacing
+*/
+/* Blog card: Individual post card styling */
+.blog-card {
+    background-color: var(--bg-color);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    transition: var(--transition);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+}
+
+.blog-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-xl);
+}
+
+/* Blog image: Responsive image with overlay tag */
+.blog-image {
+    position: relative;
+    overflow: hidden;
+    height: 240px;
+}
+
+.blog-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.blog-card:hover .blog-image img {
+    transform: scale(1.1);
+}
+
+/* 
+   Category Tag:
+   Floating badge on top of image.
+   
+   Position absolute: Positions relative to .blog-image
+   Top-right corner placement
+   Pill shape (border-radius: 20px)
+   Primary color background
+*/
+/* Category tag: Positioned on top of image */
+.category-tag {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* Blog content: Text content within card */
+.blog-content {
+    padding: 1.5rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.blog-title {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+    color: var(--text-color);
+    line-height: 1.3;
+}
+
+/* 
+   Blog Metadata:
+   Date and reading time information.
+   
+   Flexbox: Horizontal layout with gap
+   Icons: Font Awesome icons aligned with text
+   Color: Lighter gray for secondary information
+*/
+/* Blog metadata: Date and read time */
+.blog-meta {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+.blog-meta span {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.blog-preview {
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+    line-height: 1.7;
+    flex-grow: 1;
+}
+
+/* Read more button: Call-to-action button */
+.read-more-btn {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-bottom: 1rem;
+    align-self: flex-start;
+}
+
+.read-more-btn:hover {
+    transform: translateX(5px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* 
+   Social Share Buttons:
+   Circular icon buttons for sharing.
+   
+   Features:
+   - Circular shape (border-radius: 50%)
+   - Gray background by default
+   - Hover: Primary color with white icon
+   - Scale animation on hover
+   - Evenly spaced with gap
+*/
+/* Social share buttons: Share on social media */
+.social-share {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+.share-btn {
+    text-decoration: none;
+    font-size: 1.3rem;
+    transition: var(--transition);
+    color: var(--text-light);
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: var(--bg-gray);
+}
+
+.share-btn:hover {
+    transform: scale(1.15);
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* ===================================
+   SINGLE POST VIEW
+   ===================================
+   
+   Full Article Display:
+   - Shown when user clicks a blog post
+   - Replaces blog grid with single post
+   - JavaScript populates content dynamically
+   - Includes back button, content, and comments
+   
+   Max-width 800px: Optimal line length for reading
+*/
+
+/* Single post section: Full blog post view */
+.single-post-section {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* 
+   Back Button:
+   Returns user to blog list.
+   
+   Features:
+   - Arrow icon for visual clarity
+   - Hover: Slides left slightly (transform)
+   - Gray background (not too prominent)
+   - Inline-flex: Aligns icon and text
+*/
+/* Back button: Return to blog grid */
+.back-btn {
+    background-color: var(--bg-gray);
+    color: var(--text-color);
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 2rem;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.back-btn:hover {
+    background-color: var(--border-color);
+    transform: translateX(-5px);
+}
+
+.back-btn i {
+    font-size: 1rem;
+}
+
+/* Single post content: Detailed blog post */
+.single-post-content {
+    background-color: var(--bg-color);
+    padding: 2.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-md);
+    margin-bottom: 3rem;
+}
+
+.single-post-content h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+}
+
+/* 
+   Single Post Metadata:
+   Date, time, and category with icons.
+   
+   Border-bottom: Separates metadata from content
+   Flexbox with gap: Horizontal layout
+   Icons aligned with text
+*/
+.single-post-content .post-meta {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid var(--border-color);
+    color: var(--text-light);
+}
+
+.single-post-content .post-meta span {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.single-post-content .post-image {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: var(--border-radius);
+    margin-bottom: 2rem;
+}
+
+.single-post-content .post-body {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--text-color);
+}
+
+.single-post-content .post-body p {
+    margin-bottom: 1.5rem;
+}
+
+/* ===================================
+   COMMENTS SECTION
+   ===================================
+   
+   User Comments System:
+   - Submit form at top
+   - Comments display below
+   - Real-time updates (no page reload)
+   - Validation prevents empty submissions
+   - Each comment shows author, date/time, content
+   
+   In production, would use database instead of JavaScript object
+*/
+
+/* Comments section: User comments area */
+.comments-section {
+    background-color: var(--bg-color);
+    padding: 2.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-md);
+}
+
+.comments-section h3 {
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+    color: var(--text-color);
+}
+
+/* 
+   Form Styling:
+   Clean, modern form design.
+   
+   Features:
+   - Clear labels above inputs
+   - 2px border (increases on focus)
+   - Focus state: Blue border + subtle shadow
+   - Rounded corners for modern look
+   - Full-width inputs for mobile-friendly UX
+*/
+/* Comment form: Submit new comments */
+.comment-form {
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: var(--transition);
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.submit-btn {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Comments list: Display submitted comments */
+.comments-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* 
+   Comment Items:
+   Individual comment display.
+   
+   Features:
+   - Light background for distinction
+   - Left border (primary color) for visual accent
+   - Slide-in animation when added
+   - Author name in primary color
+   - Timestamp in lighter gray
+   
+   Animation: Comments slide in from left when posted
+*/
+/* Individual comment item */
+.comment-item {
+    padding: 1.5rem;
+    background-color: var(--bg-light);
+    border-radius: 8px;
+    border-left: 4px solid var(--primary-color);
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.comment-item .comment-author {
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.comment-item .comment-date {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    margin-bottom: 0.75rem;
+}
+
+.comment-item .comment-text {
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* Empty state message */
+.no-comments {
+    text-align: center;
+    color: var(--text-light);
+    padding: 2rem;
+    font-style: italic;
+}
+
+/* ===================================
+   CONTENT BOX (About, Categories, Contact)
+   ===================================
+   
+   Reusable Container:
+   - Used for About, Categories, and Contact sections
+   - White background for contrast
+   - Rounded corners and shadow
+   - Centered with max-width
+   - Consistent padding
+*/
+
+/* Content box: Generic content container */
+.content-box {
+    background-color: var(--bg-color);
+    padding: 3rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-md);
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.content-box h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--text-color);
+}
+
+.content-box p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+}
+
+/* Categories grid: Grid layout for categories */
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+/* 
+   Category Items:
+   Clickable category cards.
+   
+   Features:
+   - Gradient background (primary colors)
+   - Large icon at top
+   - White text for contrast
+   - Hover: Lifts up with shadow increase
+   - Click: Filters blog posts by category
+   
+   Grid layout: Responsive (1-3 columns)
+*/
+.category-item {
+    padding: 2rem;
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    border-radius: var(--border-radius);
+    color: white;
+    cursor: pointer;
+    transition: var(--transition);
+    text-align: center;
+}
+
+.category-item i {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.category-item:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-xl);
+}
+
+.category-item h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.category-item p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1rem;
+}
+
+/* Contact form: Styled contact form */
+.contact-form {
+    margin-top: 2rem;
+}
+
+/* ===================================
+   FOOTER
+   ===================================
+   
+   Site Footer:
+   - Dark background for contrast
+   - White text
+   - Copyright notice
+   - Footer links (Privacy, Terms, Contact)
+   - Flexbox for responsive layout
+   - Margin-top pushes it to bottom
+*/
+
+/* Footer: Bottom section with links */
+.footer {
+    background-color: var(--text-color);
+    color: white;
+    padding: 2rem 0;
+    margin-top: 4rem;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.footer-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.footer-links a:hover {
+    color: var(--primary-color);
+}
+
+/* ===================================
+   RESPONSIVE DESIGN - MEDIA QUERIES
+   ===================================
+   
+   Mobile-First Approach:
+   Base styles are mobile-optimized, then enhanced for larger screens.
+   
+   Breakpoints:
+   - 768px: Tablets and below
+   - 480px: Mobile phones
+   - 1400px: Large desktops
+   
+   Key Changes:
+   - Navigation: Hamburger menu on mobile
+   - Grid: Fewer columns on smaller screens
+   - Typography: Smaller font sizes
+   - Spacing: Reduced padding/margins
+*/
+
+/* Tablet devices: Adjust layout for medium screens */
+@media (max-width: 768px) {
+    /* 
+       Mobile Navigation:
+       Transform horizontal nav to vertical dropdown.
+       
+       Default: Hidden (max-height: 0)
+       Active: Slides down (max-height: 400px)
+       Position absolute: Overlays content
+       Full-width links for easier tapping
+    */
+    /* Header adjustments */
+    .nav-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: var(--bg-color);
+        box-shadow: var(--shadow-lg);
+        max-height: 0;
+        overflow: hidden;
+        transition: var(--transition);
+    }
+
+    .nav-menu.active {
+        max-height: 400px;
+        padding: 1rem 0;
+    }
+
+    .nav-list {
+        flex-direction: column;
+        gap: 0;
+        width: 100%;
+    }
+
+    .nav-link {
+        display: block;
+        width: 100%;
+        padding: 1rem 1.5rem;
+        border-radius: 0;
+    }
+
+    /* 
+       Hamburger Menu Display:
+       Show the mobile menu toggle button.
+       Hidden on desktop (display: none in base styles)
+    */
+    .mobile-menu-toggle {
+        display: flex;
+    }
+
+    /* 
+       Blog Grid Adaptation:
+       Single column layout on mobile.
+       Stacks cards vertically for better readability.
+    */
+    /* Blog grid: Single column on mobile */
+    .blog-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    /* Typography adjustments */
+    .logo h1 {
+        font-size: 1.5rem;
+    }
+
+    .nav-link {
+        gap: 0.75rem;
+    }
+
+    .blog-title {
+        font-size: 1.3rem;
+    }
+
+    .single-post-content h2 {
+        font-size: 2rem;
+    }
+
+    .single-post-content {
+        padding: 1.5rem;
+    }
+
+    .single-post-content .post-image {
+        height: 250px;
+    }
+
+    .content-box {
+        padding: 2rem;
+    }
+
+    .content-box h2 {
+        font-size: 2rem;
+    }
+
+    /* Footer: Stack vertically on mobile */
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-links {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    /* Categories grid: Stack on mobile */
+    .categories-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 
+   Mobile Devices (480px and below):
+   Further optimizations for small phones.
+   
+   Changes:
+   - Reduced padding throughout
+   - Smaller images
+   - Full-width buttons
+   - Stacked metadata (vertical instead of horizontal)
+*/
+/* Mobile devices: Further optimize for small screens */
+@media (max-width: 480px) {
+    .container {
+        padding: 0 15px;
+    }
+
+    .main-content {
+        padding: 2rem 0;
+    }
+
+    .search-container {
+        margin-bottom: 2rem;
+    }
+
+    .search-input {
+        padding: 0.875rem 1rem;
+        font-size: 0.95rem;
+    }
+
+    .blog-image {
+        height: 200px;
+    }
+
+    .blog-meta {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .comments-section {
+        padding: 1.5rem;
+    }
+
+    .content-box {
+        padding: 1.5rem;
+    }
+
+    .submit-btn {
+        width: 100%;
+    }
+}
+
+/* 
+   Large Desktop (1400px and above):
+   Take advantage of extra screen space.
+   
+   3-column fixed grid for consistency on very wide screens.
+*/
+/* Large desktop: Optimize for very large screens */
+@media (min-width: 1400px) {
+    .blog-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* ===================================
+   UTILITY CLASSES
+   ===================================
+   
+   Helper Classes:
+   Single-purpose classes for common needs.
+   Can be added to any element for quick styling.
+   
+   Usage:
+   - .hidden: Hide elements
+   - .text-center: Center align text
+   - .mt-2, .mb-2: Margin spacing
+*/
+
+/* Hidden class: Hide elements */
+.hidden {
+    display: none !important;
+}
+
+/* Text alignment utilities */
+.text-center {
+    text-align: center;
+}
+
+/* Margin/padding utilities */
+.mt-2 {
+    margin-top: 2rem;
+}
+
+.mb-2 {
+    margin-bottom: 2rem;
+}
